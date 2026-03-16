@@ -1,20 +1,22 @@
-# HPC Project – Matrix Operations Library
+# Matrix Multiplication Project
 
-This repository is the starting point of a long‑term project to build a **high‑performance C++ matrix library** suitable for scientific computing and HPC (High Performance Computing) environments.  
+## Overview
+This project benchmarks matrix multiplication using:
+- Custom C++ Matrix class (naïve O(n^3))
+- Parallelized version with OpenMP
+- Eigen library (optimized kernels)
 
-The project evolves step by step:
-- **Stage 1:** Core matrix operations (addition, multiplication, transpose)
-- **Stage 2:** Advanced operations (determinant, inverse, identity)
-- **Stage 3:** Benchmarking and performance measurement
-- **Stage 4:** HPC optimization with Eigen, BLAS, OpenMP, MPI
-- **Stage 5:** Containerization, reproducibility, and publishing
+## Benchmarks
+| Method | 1000x1000 Multiplication | Speedup |
+|--------|--------------------------|---------|
+| Naïve class (-O3) | 8.13s | baseline |
+| OpenMP class (-O3, -fopenmp) | ~2.5s | ~3× faster |
+| Eigen (-O3) | 0.0596s | ~136× faster |
 
----
+## Visualization
+![Benchmark Results](benchmarks.png)
 
-## 🎯 Project Goals
-- Provide a clean, extensible C++ matrix library
-- Bridge the gap between **learning projects** and **production‑ready HPC code**
-- Demonstrate performance awareness and scalability
-- Serve as a foundation for future research and scientific workloads
-
----
+## How to Run
+```bash
+g++ main.cpp Matrix.cpp -I "C:/C++Libs/eigen-5.0.0" -fopenmp -O3 -march=native -o main.exe
+./main.exe
