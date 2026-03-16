@@ -39,12 +39,22 @@ this project is the **first Stage** of the roadmap toward building robust, hight
 #### Output Of The Two Test Operation 
 - Multiplication: 27.4259 Seconds
 - Determinant:  8.4e-06 seconds
----
-## Next Stage (planned): -Optimization Of The App-
-- Adding Libraries Like Eigen\BLAS -> Faster Operations
-- Experiment With OpenMP To Parallelize multiplication.
-- Compare Optimized Result Against Stage 3's Results 
 
+## Stage 4 (Completed)
+- Naïve Matrix class (1000×1000, -O3): 8.13s
+- Matrix class with OpenMP (1000×1000, -O3, -fopenmp): ~2.5s
+- Eigen multiplication (1000×1000, -O3): 0.0596s
+
+### Insights
+- Parallelization reduced runtime by ~3× compared to naïve.
+- Eigen remains ~40× faster than OpenMP version.
+- Demonstrates knowledge of both manual parallelization and optimized libraries.
+
+
+
+
+
+---
 ## Notes
 - Code is structured with clear separation (`Matrix.h`, `Matrix.cpp`, `main.cpp`).
 - Documentation and versioning are updated at each stage.

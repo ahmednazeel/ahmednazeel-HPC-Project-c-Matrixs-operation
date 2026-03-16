@@ -33,6 +33,7 @@ Matrix Matrix::multiply (const Matrix & A, const Matrix & B) {
         throw invalid_argument("Matrix Dimensions Don't Match For Multiplication");
     Matrix C(A.getRows(), B.getCols());
     // 1'loop Matrix A Rows 
+    #pragma omp parallel for // for Parallelization : spreads the work on the CPU cors
     for ( int i =0; i < A.getRows(); i++){
         // 2'loop Matrix B Columns
         for ( int j = 0; j < B.getCols(); j++) {

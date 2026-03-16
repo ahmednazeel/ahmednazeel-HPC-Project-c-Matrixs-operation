@@ -1,8 +1,8 @@
 #include "Matrix.h"
-#include "matrix.cpp"
+// #include "matrix.cpp"
 #include <iostream>
 #include <chrono>
-
+#include <Eigen/Dense> 
 int main() 
 {
     // BunchMarking multiplication of large matrices
@@ -32,9 +32,21 @@ int main()
     double determinant_D = D.determinant();
     auto endD = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> elapsedDet = endD - StartD;
-    std::cout << "Determinant of 3x3 took: " 
-          << elapsedDet.count() << " seconds\n";
+    std::cout << "Determinant of 3x3 took: " << elapsedDet.count() << " seconds\n";
+    
+    // Eigen Optimized multiplication 
+    Eigen::MatrixXd A = Eigen::MatrixXd::Random(1000,1000);
+    Eigen::MatrixXd B = Eigen::MatrixXd::Random(1000,1000);
+    
+    auto startEigen = std::chrono::high_resolution_clock::now();
+    Eigen::MatrixXd C = A * B;
+    auto endEigen = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> elapsedEigen = endEigen - startEigen;
+
+    std::cout << "Eigen multiplication (1000x1000) took: "
+          << elapsedEigen.count() << " seconds\n";
+
+
+
     return 0;
-
-
 }
